@@ -1,0 +1,1547 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hair Master Luxury Salon | Premium Grooming & Styling</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0F172A;
+            --secondary: #D4AF37;
+            --secondary-dark: #AA8416;
+            --accent: #F8F5F0;
+            --text: #1E293B;
+            --muted: #64748B;
+            --gold-gradient: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8416 100%);
+            --dark-gradient: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background-color: #ffffff;
+            overflow-x: hidden;
+            padding-bottom: 70px;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-luxury {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--primary);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .loader-logo {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+            font-weight: 700;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+        .loader-bar {
+            width: 200px; height: 2px;
+            background: rgba(255,255,255,0.1);
+            position: relative; overflow: hidden;
+        }
+        .loader-bar::after {
+            content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 50%;
+            background: var(--gold-gradient);
+            animation: loading 1.2s infinite ease-in-out;
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+        @keyframes loading { 0% { left: -50%; } 100% { left: 100%; } }
+
+        /* --- SCROLL PROGRESS --- */
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; height: 4px;
+            background: var(--gold-gradient);
+            z-index: 9999; width: 0%;
+        }
+
+        /* --- GLOBAL UTILITIES --- */
+        .bg-cream { background-color: var(--accent); }
+        .text-gold { color: var(--secondary) !important; }
+        
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: var(--primary) !important;
+            font-weight: 600;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 0px;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(135deg, #AA8416 0%, #D4AF37 50%, #F3E5AB 100%);
+        }
+
+        .btn-outline-gold {
+            border: 2px solid var(--secondary);
+            color: #fff;
+            background: transparent;
+            padding: 12px 32px;
+            border-radius: 0px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+        }
+        .btn-outline-gold:hover {
+            background: var(--gold-gradient);
+            color: var(--primary) !important;
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .section-title::after {
+            content: '♦ ♦ ♦';
+            color: var(--secondary);
+            display: block;
+            font-size: 0.8rem;
+            letter-spacing: 8px;
+            margin-top: 15px;
+        }
+
+        /* --- STICKY NAVIGATION --- */
+        .navbar {
+            background-color: rgba(15, 23, 42, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+            padding: 20px 0;
+        }
+        .navbar.scrolled {
+            padding: 12px 0;
+            background-color: var(--primary) !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 0 12px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary) !important;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -5px; left: 50%; width: 0; height: 2px;
+            background-color: var(--secondary); transition: all 0.3s ease; transform: translateX(-50%);
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), 
+                        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+        @media(max-width: 768px) {
+            .hero-content h1 { font-size: 2.8rem; }
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-img-wrapper {
+            position: relative;
+            padding: 15px;
+        }
+        .about-img-wrapper::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 85%; height: 85%;
+            border: 3px solid var(--secondary); z-index: 1; pointer-events: none;
+        }
+        .about-img {
+            position: relative; z-index: 2; width: 100%; object-fit: cover;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        .feature-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #fff; padding: 8px 18px; border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px;
+            font-size: 0.85rem; font-weight: 500; border-left: 4px solid var(--secondary);
+        }
+
+        /* --- SERVICES SECTION --- */
+        .service-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 45px 35px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative; overflow: hidden; height: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--gold-gradient); transform: scaleX(0); transition: transform 0.4s ease;
+            transform-origin: left;
+        }
+        .service-icon {
+            font-size: 2.8rem; color: var(--secondary); margin-bottom: 25px;
+            transition: transform 0.4s ease; display: inline-block;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+            border-color: rgba(212, 175, 55, 0.4);
+            background: #fff;
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover .service-icon { transform: scale(1.15) rotate(5deg); }
+
+        /* --- LUXURY MENU & PRICING --- */
+        .menu-item {
+            border-bottom: 1px dotted #D4AF37;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        .menu-price {
+            color: var(--secondary-dark);
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- CUSTOM CALCULATOR UPGRADE --- */
+        .calc-box {
+            background: var(--dark-gradient);
+            color: #fff;
+            border: 1px solid var(--secondary);
+            padding: 30px;
+            border-radius: 4px;
+        }
+
+        /* --- MEET TEAM SECTION --- */
+        .team-card {
+            background: #fff;
+            border: 1px solid rgba(212,175,55,0.1);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .team-img-box {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+        .team-img-box img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;
+        }
+        .team-card:hover .team-img-box img { transform: scale(1.08); }
+        .team-card:hover {
+            box-shadow: 0 15px 35px rgba(15,23,42,0.1);
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+
+        /* --- WHY CHOOSE US --- */
+        .why-card {
+            border: none; background: var(--dark-gradient); color: #fff;
+            padding: 40px 30px; height: 100%; transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+        .why-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: var(--secondary);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .why-icon {
+            width: 60px; height: 60px; background: rgba(212, 175, 55, 0.15);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: var(--secondary); font-size: 1.5rem; margin-bottom: 25px;
+        }
+
+        /* --- REVIEWS SLIDER --- */
+        .reviews-section {
+            background: linear-gradient(rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.95)), 
+                        url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1920&auto=format&fit=crop') center center/cover fixed;
+            color: #fff;
+        }
+        .review-item { padding: 40px 10px; text-align: center; }
+        .review-stars { color: var(--secondary); margin-bottom: 20px; font-size: 1.2rem; }
+        .review-text { font-size: 1.4rem; font-style: italic; font-family: 'Playfair Display', serif; line-height: 1.7; max-width: 800px; margin: 0 auto 25px auto; }
+        .reviewer-name { font-weight: 600; font-size: 1rem; letter-spacing: 2px; color: var(--secondary); text-transform: uppercase; }
+
+        /* --- MODERN GLIDE TRACK GALLERY UPGRADE --- */
+        .glide-container {
+            width: 100%; overflow: hidden; background: var(--primary); padding: 40px 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.3); border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .glide-track {
+            display: flex; width: calc(250px * 16); animation: scrollTrack 30s linear infinite; gap: 20px;
+        }
+        .glide-track:hover { animation-play-state: paused; }
+        .glide-slide { width: 250px; height: 200px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.2); }
+        .glide-slide img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .glide-slide:hover img { transform: scale(1.1); }
+        @keyframes scrollTrack {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-250px * 8)); }
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery-item {
+            position: relative; overflow: hidden; margin-bottom: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); background-color: var(--primary);
+            cursor: pointer; height: 340px; display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            background-size: cover;
+            background-position: center;
+            transition: all 0.4s ease;
+        }
+        .gallery-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(15,23,42,0.85), rgba(15,23,42,0.4));
+            opacity: 1; transition: all 0.4s ease; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 30px; z-index: 2; text-align: center;
+        }
+        .gallery-item:hover .gallery-overlay { background: linear-gradient(to top, rgba(15,23,42,0.95), rgba(15,23,42,0.7)); border: 2px solid var(--secondary); }
+        .gallery-item:hover { transform: scale(1.02); }
+
+        /* --- FIXED & WORKING VIDEO SYSTEM --- */
+        .video-box-wrapper {
+            position: relative;
+            background: #000;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+        .video-box-wrapper video {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        .video-box-wrapper:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.2);
+        }
+        .video-caption-bar {
+            background: var(--primary);
+            padding: 12px 15px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        /* --- DYNAMIC CUSTOM LIGHTBOX STYLE --- */
+        .lightbox-modal {
+            display: none; 
+            position: fixed; 
+            z-index: 10000; 
+            padding-top: 60px; 
+            left: 0; top: 0; 
+            width: 100%; height: 100%; 
+            overflow: auto; 
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+        }
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            max-width: 85%;
+            max-height: 75vh;
+            object-fit: contain;
+            border: 2px solid var(--secondary);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            animation: zoomAnimation 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        @keyframes zoomAnimation {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px; right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .lightbox-close:hover {
+            color: var(--secondary);
+            transform: scale(1.1);
+        }
+        #lightboxCaption {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            text-align: center;
+            color: #fff;
+            padding: 20px 0;
+            font-size: 1.1rem;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+        @media only screen and (max-width: 768px){
+            .lightbox-content { max-width: 95%; max-height: 65vh; }
+            .lightbox-close { top: 15px; right: 25px; font-size: 35px; }
+            .video-box-wrapper video { height: 180px; }
+        }
+
+        /* --- STATISTICS COUNTER --- */
+        .stats-section {
+            background: var(--gold-gradient); color: var(--primary); padding: 70px 0;
+        }
+        .stat-box h3 { font-size: 3.5rem; font-weight: 800; margin-bottom: 5px; }
+        .stat-box p { font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0; }
+
+        /* --- APPOINTMENT SECTION --- */
+        .booking-wrapper {
+            background: #fff; box-shadow: 0 25px 60px rgba(0,0,0,0.1);
+            border: 1px solid rgba(212, 175, 55, 0.1); position: relative; z-index: 5;
+        }
+        .booking-info-pane {
+            background: var(--dark-gradient); color: #fff; padding: 60px 50px;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .booking-form-pane { padding: 60px 50px; }
+        .form-control, .form-select {
+            border: 1px solid #E2E8F0; border-radius: 0; padding: 14px 18px; font-size: 0.9rem;
+            background-color: var(--accent); transition: all 0.3s ease;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary); box-shadow: none; background-color: #fff;
+        }
+        
+        /* --- MAP & CONTACT --- */
+        .map-responsive {
+            overflow:hidden; padding-bottom:56.25%; position:relative; height:0; border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .map-responsive iframe {
+            left:0; top:0; height:100%; width:100%; position:absolute;
+        }
+
+        /* --- FOOTER --- */
+        footer { background-color: var(--primary); color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+        footer h5 { color: #fff; font-weight: 600; margin-bottom: 30px; font-size: 1.25rem; letter-spacing: 1px; }
+        footer a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s ease; }
+        footer a:hover { color: var(--secondary); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding: 30px 0; font-size: 0.85rem; }
+        
+        .footer-social-box a {
+            width: 55px; height: 55px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin: 0 8px; transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); color: #fff;
+        }
+        .btn-fbook { background: #3b5998; }
+        .btn-wapp { background: #25D366; }
+        .btn-phn { background: var(--gold-gradient); color: var(--primary) !important; }
+        
+        .footer-social-box a:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(212,175,55,0.4);
+        }
+        .transition-link {
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .transition-link:hover {
+            color: var(--secondary) !important;
+            padding-left: 5px;
+        }
+        .hover-gold:hover {
+            color: var(--secondary) !important;
+        }
+        footer ul li {
+            margin-bottom: 4px;
+        }
+
+        /* --- FLOATING CONSOLE BAR --- */
+        .floating-action-bar {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.3); padding: 10px 25px;
+            border-radius: 50px; z-index: 999; display: flex; align-items: center; gap: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .floating-link {
+            color: #fff; font-size: 1.3rem; transition: all 0.3s ease; text-decoration: none;
+            width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+        }
+        .floating-link.fl-call { background: var(--gold-gradient); color: var(--primary); }
+        .floating-link.fl-wa { background: #25D366; }
+        .floating-link.fl-fb { background: #3b5998; }
+        .floating-link:hover { transform: scale(1.15); }
+
+        /* --- BACK TO TOP --- */
+        #back-to-top {
+            position: fixed; bottom: 25px; right: 25px; width: 45px; height: 45px;
+            background: var(--dark-gradient); color: var(--secondary); border: 1px solid var(--secondary);
+            display: flex; align-items: center; justify-content: center; z-index: 99;
+            cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.4s ease;
+            font-size: 1rem; border-radius: 50%;
+        }
+        #back-to-top.show { opacity: 1; visibility: visible; }
+
+        .modal-content {
+            border-radius: 0px; border: 2px solid var(--secondary); background: var(--primary); color: #fff;
+        }
+
+        .status-badge {
+            font-weight: 600; padding: 5px 12px; border-radius: 4px; font-size: 0.8rem; text-transform: uppercase;
+        }
+        .status-open { background-color: #25D366; color: #fff; }
+        .status-closed { background-color: #EF4444; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"></div>
+
+    <div id="preloader">
+        <div class="loader-logo">HAIR MASTER</div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <button id="back-to-top" title="Go to top"><i class="fa-solid fa-chevron-up"></i></button>
+
+    <div class="floating-action-bar" data-aos="fade-up" data-aos-delay="800">
+        <span class="small text-white-50 d-none d-sm-inline font-luxury me-1">Connect Live:</span>
+        <a href="tel:09004380090" class="floating-link fl-call" title="Call Now"><i class="fa-solid fa-phone"></i></a>
+        <a href="https://wa.me/919004380090" target="_blank" class="floating-link fl-wa" title="WhatsApp Chat"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://facebook.com" target="_blank" class="floating-link fl-fb" title="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand text-gold" href="#">HAIR MASTER</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing Matrix</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#team">Stylists</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#why-choose-us">Why Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#videos">Videos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a href="#appointment" class="btn btn-gold btn-sm py-2 px-3">Book Seat</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 hero-content" data-aos="fade-right" data-aos-duration="1200">
+                    <div class="feature-tag bg-transparent text-white mb-3" style="border: 1px solid var(--secondary);">
+                        <i class="fa-solid fa-crown text-gold"></i> Premium Grooming Studio
+                    </div>
+                    <h1>Luxury Hair Styling & Grooming Experience</h1>
+                    <p class="lead mb-4 text-white-50">Transform your personal look and indulge in world-class hair care treatment with Hair Master Luxury Salon. Experience precision design tailored exclusively for you.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#appointment" class="btn btn-gold">Book Appointment</a>
+                        <a href="tel:09004380090" class="btn btn-outline-gold"><i class="fa-solid fa-phone me-2"></i>Call Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section id="about" class="py-5 my-5">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            
+            <div class="col-lg-6" data-aos="fade-up" data-aos-duration="1000">
+                <div class="about-img-wrapper">
+                    <div id="aboutLuxurySlider" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+                        <div class="carousel-indicators mb-2">
+                            <button type="button" data-bs-target="#aboutLuxurySlider" data-bs-slide-to="0" class="active" style="width: 8px; height: 8px; border-radius: 50%;"></button>
+                            <button type="button" data-bs-target="#aboutLuxurySlider" data-bs-slide-to="1" style="width: 8px; height: 8px; border-radius: 50%;"></button>
+                            <button type="button" data-bs-target="#aboutLuxurySlider" data-bs-slide-to="2" style="width: 8px; height: 8px; border-radius: 50%;"></button>
+                            <button type="button" data-bs-target="#aboutLuxurySlider" data-bs-slide-to="3" style="width: 8px; height: 8px; border-radius: 50%;"></button>
+                        </div>
+
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=800&auto=format&fit=crop" class="about-img d-block w-100" style="height: 450px; object-fit: cover;" alt="Premium Salon Interior">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1570464678671-953f859952c4?w=600&auto=format&fit=crop&q=60" class="about-img d-block w-100" style="height: 450px; object-fit: cover;" alt="Bridal Makeup Architecture">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://images.pexels.com/photos/2808556/pexels-photo-2808556.jpeg" class="about-img d-block w-100" style="height: 450px; object-fit: cover;" alt="Luxury Hair Styling">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://media.istockphoto.com/id/2147622228/photo/handsome-young-man-getting-facial-rejuvenation-therapy-in-a-health-spa.jpg?s=612x612&w=0&k=20&c=2ufmME_3t8q-jHhL6C3QTC-W3MwviWLu5rPnSLgTWBw=" class="about-img d-block w-100" style="height: 450px; object-fit: cover;" alt="Advanced Skin Rejuvenation">
+                            </div>
+                        </div>
+
+                        <button class="carousel-control-prev" type="button" data-bs-target="#aboutLuxurySlider" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" style="filter: invert(1) sepia(1) saturate(5) hue-rotate(15deg); width: 25px;"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#aboutLuxurySlider" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" style="filter: invert(1) sepia(1) saturate(5) hue-rotate(15deg); width: 25px;"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <div class="feature-tag"><i class="fa-solid fa-star text-gold"></i> Elite Salon Concept</div>
+                <h2 class="font-luxury display-5 fw-bold mb-4">Defining Style and Sophistication Since Inception</h2>
+                <p class="text-muted mb-4">At Hair Master Luxury Salon, we believe that your hair is your ultimate crown. We merge years of expert craftsmanship with international product lineups to offer safe, hygienic, and stellar style outputs.</p>
+                
+                <div class="row g-4 mb-4">
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="text-gold fs-4 mt-1"><i class="fa-solid fa-id-card-clip"></i></div>
+                            <div>
+                                <h5>Professional Staff</h5>
+                                <p class="text-muted small mb-0">Certified global stylists trained in precision cutting techniques.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="text-gold fs-4 mt-1"><i class="fa-solid fa-pump-soap"></i></div>
+                            <div>
+                                <h5>Premium Products</h5>
+                                <p class="text-muted small mb-0">Utilizing elite organic formulations, paraben-free protectants.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <section id="services" class="py-5 bg-cream">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Premium Services</h2>
+                <p class="text-muted max-w-500 mx-auto">Explore tailored luxury treatments engineered to make you feel pristine and confidence-driven.</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-scissors"></i></div>
+                        <h4>Hair Cutting</h4>
+                        <p class="text-muted small">Precision tailoring designed specifically to map out and structure your unique facial dynamics.</p>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h4>Hair Styling</h4>
+                        <p class="text-muted small">Elegant waves, sleek avant-garde finishes, or formal corporate presentations curated for occasions.</p>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-brush"></i></div>
+                        <h4>Hair Coloring</h4>
+                        <p class="text-muted small">Balayages, high-fashion statement hues, and complete premium gray coverage using safe ammonia-free blends.</p>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-hot-tub-person"></i></div>
+                        <h4>Hair Spa</h4>
+                        <p class="text-muted small">Deep structural root nourishment therapy setups designed to counteract environmental dryness and stress.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-5 my-5">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Experience & Pricing Matrix</h2>
+                <p class="text-muted max-w-500 mx-auto">Transparent premium rates curated for exquisite grooming requirements.</p>
+            </div>
+            
+            <div class="row g-5">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <h3 class="font-luxury mb-4 text-gold"><i class="fa-solid fa-list-check me-2"></i> Standard Rate Card</h3>
+                    <div class="menu-item d-flex justify-content-between align-items-end">
+                        <div>
+                            <h5 class="mb-1">Classic Haircut</h5>
+                            <small class="text-muted">Includes hair wash & basic setup styling</small>
+                        </div>
+                        <span class="menu-price">₹250+</span>
+                    </div>
+                    <div class="menu-item d-flex justify-content-between align-items-end">
+                        <div>
+                            <h5 class="mb-1">Premium Royal Styling</h5>
+                            <small class="text-muted">Avant-garde customized trend cutting</small>
+                        </div>
+                        <span class="menu-price">₹500+</span>
+                    </div>
+                    <div class="menu-item d-flex justify-content-between align-items-end">
+                        <div>
+                            <h5 class="mb-1">Deep Root Nourishing Spa</h5>
+                            <small class="text-muted">Anti-stress hydration therapy massage</small>
+                        </div>
+                        <span class="menu-price">₹800+</span>
+                    </div>
+                    <div class="menu-item d-flex justify-content-between align-items-end">
+                        <div>
+                            <h5 class="mb-1">Luxury Hydra-Facial</h5>
+                            <small class="text-muted">Deep pore clarifying & instant radiance system</small>
+                        </div>
+                        <span class="menu-price">₹1500+</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-5" data-aos="fade-left">
+                    <div class="calc-box">
+                        <h4 class="font-luxury text-gold mb-3"><i class="fa-solid fa-calculator me-2"></i> Custom Price Estimator</h4>
+                        <p class="small text-white-50 mb-4">Select multiple services to quickly estimate your premium grooming layout cost package.</p>
+                        
+                        <div class="form-check mb-3">
+                            <input class="form-check-input service-check" type="checkbox" value="250" id="chk1">
+                            <label class="form-check-label text-white small" for="chk1">Classic Haircut (₹250)</label>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input service-check" type="checkbox" value="500" id="chk2">
+                            <label class="form-check-label text-white small" for="chk2">Premium Royal Styling (₹500)</label>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input service-check" type="checkbox" value="800" id="chk3">
+                            <label class="form-check-label text-white small" for="chk3">Deep Root Nourishing Spa (₹800)</label>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input class="form-check-input service-check" type="checkbox" value="1500" id="chk4">
+                            <label class="form-check-label text-white small" for="chk4">Luxury Hydra-Facial (₹1500)</label>
+                        </div>
+                        <hr style="border-color: rgba(212,175,55,0.3);">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-uppercase small text-white-50">Total Estimate:</span>
+                            <span class="fs-4 fw-bold text-gold font-luxury" id="calcTotalDisplay">₹0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="py-5 bg-cream">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Meet Our Master Stylists</h2>
+                <p class="text-muted max-w-500 mx-auto">The artistic hands behind your premium style transitions.</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card team-card text-center p-3">
+                        <div class="team-img-box mb-3">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=500&auto=format&fit=crop" alt="Stylist">
+                        </div>
+                        <h5 class="font-luxury mb-1">Alex Carter</h5>
+                        <p class="small text-gold text-uppercase tracking-wider mb-0">Master Barber & Shaper</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card team-card text-center p-3">
+                        <div class="team-img-box mb-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=500&auto=format&fit=crop" alt="Stylist">
+                        </div>
+                        <h5 class="font-luxury mb-1">Vikram Sharma</h5>
+                        <p class="small text-gold text-uppercase tracking-wider mb-0">Senior Hair Colorist</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-choose-us" class="py-5">
+        <div class="container">
+            <div class="section-title text-center mb-5" data-aos="fade-up">
+                <h2 class="fw-bold">Why Choose Our Studio</h2>
+                <p class="text-muted max-w-500 mx-auto">We redefine regular grooming routines into exceptional luxury sensory experiences.</p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card why-card h-100 border-0 text-center p-4">
+                        <div class="why-icon mb-3">
+                            <i class="fa-solid fa-award fa-2x"></i>
+                        </div>
+                        <h4 class="fw-semibold mb-2">194 Five-Star Reviews</h4>
+                        <p class="text-white-50 small mb-0">Flawless records reflecting exceptional feedback scores without exception from true visitors.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card why-card h-100 border-0 text-center p-4">
+                        <div class="why-icon mb-3">
+                            <i class="fa-solid fa-user-tie fa-2x"></i>
+                        </div>
+                        <h4 class="fw-semibold mb-2">Experienced Professionals</h4>
+                        <p class="text-white-50 small mb-0">Master artisans with thorough knowledge surrounding localized hair textures and trending global aesthetics.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card why-card h-100 border-0 text-center p-4">
+                        <div class="why-icon mb-3">
+                            <i class="fa-solid fa-bottle-droplet fa-2x"></i>
+                        </div>
+                        <h4 class="fw-semibold mb-2">Premium Hair Products</h4>
+                        <p class="text-white-50 small mb-0">Strict applications utilizing certified international brands ensuring scalp safety and integrity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section py-5 position-relative">
+        <div class="container py-4" data-aos="fade-up">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div id="reviewCarousel" class="carousel slide text-center" data-bs-ride="carousel">
+                        <div class="carousel-inner" id="carouselReviewsContainer">
+                            <div class="carousel-item active review-item">
+                                <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                <p class="review-text">"Best luxury salon experience in Narkatiaganj. Extremely satisfied with their hygiene and styling precision."</p>
+                                <div class="reviewer-name">- Aman Verma</div>
+                            </div>
+                            <div class="carousel-item review-item">
+                                <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                <p class="review-text">"Professional staff and premium organic products. They completely transformed my look!"</p>
+                                <div class="reviewer-name">- Priya Sharma</div>
+                            </div>
+                        </div>
+                        <div class="carousel-indicators mb-0" style="position: relative; margin-top: 20px;">
+                            <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="0" class="active"></button>
+                            <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="1"></button>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-5">
+                        <button class="btn btn-outline-gold btn-sm" data-bs-toggle="collapse" data-bs-target="#reviewFormCollapse">Leave A Review</button>
+                    </div>
+                    
+                    <div class="collapse mt-4" id="reviewFormCollapse">
+                        <div class="p-4 rounded" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.2);">
+                            <form id="liveReviewForm" onsubmit="submitLiveReview(event)">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input type="text" id="revName" class="form-control text-white" style="background:transparent;" placeholder="Your Name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <select id="revStars" class="form-select text-white" style="background:transparent; color:#000;" required>
+                                            <option value="5" class="text-dark">5 Stars (Excellent)</option>
+                                            <option value="4" class="text-dark">4 Stars (Great)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <textarea id="revText" class="form-control text-white" rows="3" style="background:transparent;" placeholder="Write your experience..." required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-gold btn-sm w-100">Publish Review</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-5 bg-cream">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Gallery Lookbook</h2>
+                <p class="text-muted max-w-500 mx-auto">Glimpse our master crafts, crisp executions, and state-of-the-art lounge space.</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6 gallery-item" data-aos="zoom-in" data-aos-delay="100" style="background-image: url('https://images.unsplash.com/photo-1570464678671-953f859952c4?w=600&auto=format&fit=crop&q=60');" data-img-src="https://images.unsplash.com/photo-1570464678671-953f859952c4?w=600&auto=format&fit=crop&q=60">
+                    <div class="gallery-overlay">
+                        <h5 class="text-white mb-1">Sharp Hair wig</h5>
+                        <p class="text-gold small mb-0">Modern Hair</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 gallery-item" data-aos="zoom-in" data-aos-delay="200" style="background-image: url('https://images.unsplash.com/photo-1585595152304-87d40b0e28e1?w=600&auto=format&fit=crop&q=60');" data-img-src="https://images.unsplash.com/photo-1585595152304-87d40b0e28e1?w=600&auto=format&fit=crop&q=60">
+                    <div class="gallery-overlay">
+                        <h5 class="text-white mb-1">Makeup skin Grooming</h5>
+                        <p class="text-gold small mb-0">Beard Designing</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 gallery-item" data-aos="zoom-in" data-aos-delay="300" style="background-image: url('https://plus.unsplash.com/premium_photo-1661645788141-8196a45fb483?w=600&auto=format&fit=crop&q=60');" data-img-src="https://plus.unsplash.com/premium_photo-1661645788141-8196a45fb483?w=600&auto=format&fit=crop&q=60">
+                    <div class="gallery-overlay">
+                        <h5 class="text-white mb-1">Creative Hair cuts</h5>
+                        <p class="text-gold small mb-0">Hair Color Artistry</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 gallery-item" data-aos="zoom-in" data-aos-delay="400" style="background-image: url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=60');" data-img-src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&auto=format&fit=crop&q=60">
+                    <div class="gallery-overlay">
+                        <h5 class="text-white mb-1">Precision Detail</h5>
+                        <p class="text-gold small mb-0">Razor Finishing</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 gallery-item" data-aos="zoom-in" data-aos-delay="500" style="background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&auto=format&fit=crop&q=60');" data-img-src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&auto=format&fit=crop&q=60">
+                    <div class="gallery-overlay">
+                        <h5 class="text-white mb-1">Color Excellence</h5>
+                        <p class="text-gold small mb-0">Artistic Tones</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 gallery-item" data-aos="zoom-in" data-aos-delay="900" style="background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=60');" data-img-src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&auto=format&fit=crop&q=60">
+                    <div class="gallery-overlay">
+                        <h5 class="text-white mb-1">Classic Styling</h5>
+                        <p class="text-gold small mb-0">Master Execution</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 gallery-item" data-aos="zoom-in" data-aos-delay="1000" style="background-image: url('https://media.istockphoto.com/id/2147622228/photo/handsome-young-man-getting-facial-rejuvenation-therapy-in-a-health-spa.jpg?s=612x612&w=0&k=20&c=2ufmME_3t8q-jHhL6C3QTC-W3MwviWLu5rPnSLgTWBw=');" data-img-src="https://media.istockphoto.com/id/2147622228/photo/handsome-young-man-getting-facial-rejuvenation-therapy-in-a-health-spa.jpg?s=612x612&w=0&k=20&c=2ufmME_3t8q-jHhL6C3QTC-W3MwviWLu5rPnSLgTWBw=">
+                    <div class="gallery-overlay">
+                        <h5 class="text-white mb-1">Scalp hair wig</h5>
+                        <p class="text-gold small mb-0">Relaxing Treatment</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 gallery-item" data-aos="zoom-in" data-aos-delay="1100" style="background-image: url('https://media.istockphoto.com/id/1253996149/photo/applying-eyebrow-shadow-with-brush.jpg?s=612x612&w=0&k=20&c=IDRPom3jpn9q3Nuphsef2xJCppNXg-Z4ZrZ7nZa20ew=');" data-img-src="https://media.istockphoto.com/id/1253996149/photo/applying-eyebrow-shadow-with-brush.jpg?s=612x612&w=0&k=20&c=IDRPom3jpn9q3Nuphsef2xJCppNXg-Z4ZrZ7nZa20ew=">
+                    <div class="gallery-overlay">
+                        <h5 class="text-white mb-1">Glamour Makeup</h5>
+                        <p class="text-gold small mb-0">Flawless Finish</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 gallery-item" data-aos="zoom-in" data-aos-delay="1200" style="background-image: url('https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&h=450&q=80');" data-img-src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&h=450&q=80">
+                    <div class="gallery-overlay">
+                        <h5 class="text-white mb-1">Skin Rejuvenation</h5>
+                        <p class="text-gold small mb-0">Luxury Facial</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <section id="videos" class="py-5 bg-white">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <h2>Our Video Tour & Tutorials</h2>
+      <p class="text-muted max-w-500 mx-auto">Take an elite digital visual tour around our beauty therapies, setup transformations, and bridal sessions.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+        <div class="video-box-wrapper">
+          <video autoplay loop muted playsinline controls>
+            <source src="https://www.pexels.com/download/video/38201198/" type="video/mp4">
+          </video>
+          <div class="video-caption-bar text-center">
+            <span class="text-white small fw-medium">Luxury Bridal Tour</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+        <div class="video-box-wrapper">
+          <video autoplay loop muted playsinline controls>
+            <source src="https://www.pexels.com/download/video/35764315/" type="video/mp4">
+          </video>
+          <div class="video-caption-bar text-center">
+            <span class="text-white small fw-medium">Advanced Hair Design</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+        <div class="video-box-wrapper">
+          <video autoplay loop muted playsinline controls>
+            <source src="https://www.pexels.com/download/video/11375409/" type="video/mp4">
+          </video>
+          <div class="video-caption-bar text-center">
+            <span class="text-white small fw-medium">Skin Radiant Therapy</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="500">
+        <div class="video-box-wrapper">
+          <video autoplay loop muted playsinline controls>
+            <source src="https://www.pexels.com/download/video/27049854/" type="video/mp4">
+          </video>
+          <div class="video-caption-bar text-center">
+            <span class="text-white small fw-medium">Gold Glow Bleach Guide</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="600">
+        <div class="video-box-wrapper">
+          <video autoplay loop muted playsinline controls>
+            <source src="https://www.pexels.com/download/video/3997198/" type="video/mp4">
+          </video>
+          <div class="video-caption-bar text-center">
+            <span class="text-white small fw-medium">Global Highlights Masterclass</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="700">
+        <div class="video-box-wrapper">
+          <video autoplay loop muted playsinline controls>
+            <source src="https://www.pexels.com/download/video/7686506/" type="video/mp4">
+          </video>
+          <div class="video-caption-bar text-center">
+            <span class="text-white small fw-medium">Relaxing Scalp Therapy</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="800">
+        <div class="video-box-wrapper">
+          <video autoplay loop muted playsinline controls>
+            <source src="https://www.pexels.com/download/video/32315931/" type="video/mp4">
+          </video>
+          <div class="video-caption-bar text-center">
+            <span class="text-white small fw-medium">Organic Spa Walkthrough</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+   <section id="appointment" class="py-5 my-5">
+    <div class="container">
+        <div class="row g-0 booking-wrapper" data-aos="fade-up" data-aos-duration="1000">
+            <div class="col-lg-5 booking-info-pane">
+                <div>
+                    <div class="feature-tag bg-transparent text-white mb-2" style="border: 1px solid rgba(212,175,55,0.4); font-size: 0.75rem;">
+                        <i class="fa-solid fa-bolt text-gold"></i> Fast Web Concierge
+                    </div>
+                    <h3 class="font-luxury text-gold display-6 mb-3">Reserve Your Slot</h3>
+                    <p class="text-white-50 mb-4" style="font-size: 0.9rem; line-height: 1.6;">
+                        Skip the waiting queue. Lock down your expert slot in advance via WhatsApp. Your details will be formatted instantly into a booking voucher.
+                    </p>
+                </div>
+                
+                <div class="my-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="text-gold fs-5"><i class="fa-solid fa-clock"></i></span>
+                        <div>
+                            <h6 class="mb-1 text-white">Opening Hours <span id="liveStatusBadge" class="status-badge ms-2"></span></h6>
+                            <p class="text-white-50 small mb-0">Everyday: 09:00 AM - 08:30 PM</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-3 mb-1">
+                        <span class="text-gold fs-5"><i class="fa-solid fa-headset"></i></span>
+                        <div>
+                            <h6 class="mb-1 text-white">Desk Support</h6>
+                            <p class="text-white-50 small mb-0">Call if facing any booking lag: +91 90043 80090</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 pt-3" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                    <span class="badge bg-transparent text-white-50 border border-secondary-subtle px-2 py-1 small" style="font-size: 0.75rem;"><i class="fa-solid fa-shield-virus text-gold me-1"></i> 100% Sanitized</span>
+                    <span class="badge bg-transparent text-white-50 border border-secondary-subtle px-2 py-1 small" style="font-size: 0.75rem;"><i class="fa-solid fa-snowflake text-gold me-1"></i> Fully AC Lounge</span>
+                    <span class="badge bg-transparent text-white-50 border border-secondary-subtle px-2 py-1 small" style="font-size: 0.75rem;"><i class="fa-solid fa-wifi text-gold me-1"></i> Free Guest Wi-Fi</span>
+                </div>
+            </div>
+            
+            <div class="col-lg-7 booking-form-pane">
+                <form id="appointmentForm" onsubmit="handleFormSubmit(event)">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium text-uppercase text-muted" style="letter-spacing: 1px;">Your Name</label>
+                            <input type="text" id="clientName" class="form-control" required placeholder="e.g. John Doe">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium text-uppercase text-muted" style="letter-spacing: 1px;">Phone Number</label>
+                            <input type="tel" id="clientPhone" class="form-control" required placeholder="e.g. 09004380090">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium text-uppercase text-muted" style="letter-spacing: 1px;">Select Service</label>
+                            <select id="clientService" class="form-select" required>
+                                <option value="" selected disabled>Choose Service...</option>
+                                <option value="Hair Cutting">Hair Cutting (₹250+)</option>
+                                <option value="Hair Styling">Hair Styling (₹500+)</option>
+                                <option value="Hair Coloring">Hair Coloring</option>
+                                <option value="Hair Spa">Hair Spa (₹800+)</option>
+                                <option value="Luxury Hydra-Facial">Luxury Hydra-Facial (₹1500)</option>
+                                <option value="Beard Designing">Beard Designing</option>
+                                <option value="Hair Wig Solutions">Hair Wig Solutions (₹10000)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium text-uppercase text-muted" style="letter-spacing: 1px;">Preferred Stylist (Optional)</label>
+                            <select id="clientStylist" class="form-select">
+                                <option value="Any Available Master" selected>Any Available Stylist</option>
+                                <option value="Alex Carter (Master Barber)">Alex Carter (Master Barber)</option>
+                                <option value="Vikram Sharma (Senior Colorist)">Vikram Sharma (Senior Colorist)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium text-uppercase text-muted" style="letter-spacing: 1px;">Preferred Date</label>
+                            <input type="date" id="clientDate" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium text-uppercase text-muted" style="letter-spacing: 1px;">Preferred Time Slot</label>
+                            <select id="clientTimeSlot" class="form-select" required>
+                                <option value="" selected disabled>Select Time...</option>
+                                <option value="09:00 AM - 12:00 PM (Morning Slot)">09:00 AM - 12:00 PM (Morning)</option>
+                                <option value="12:00 PM - 03:30 PM (Afternoon Slot)">12:00 PM - 03:30 PM (Afternoon)</option>
+                                <option value="03:30 PM - 06:00 PM (Evening Slot)">03:30 PM - 06:00 PM (Evening)</option>
+                                <option value="06:00 PM - 08:30 PM (Prime Night Slot)">06:00 PM - 08:30 PM (Night Rush)</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-medium text-uppercase text-muted" style="letter-spacing: 1px;">Special Notes or Custom Requests</label>
+                            <textarea id="clientNotes" class="form-control" rows="2" placeholder="Any dynamic specifications, hair type detail, or custom requirements..."></textarea>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-gold w-100 py-3 fw-bold">
+                                <i class="fa-brands fa-whatsapp me-2 fs-5"></i>Confirm & Route to WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="contact" class="py-5 bg-cream">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Connect With Us</h2>
+                <p class="text-muted max-w-500 mx-auto">Drop by or give us an instant ring. Located right in the heart of Narkatiaganj.</p>
+            </div>
+            
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <div class="map-responsive">
+                        <iframe src="https://maps.google.com/maps?q=Narkatiaganj&t=&z=13&ie=UTF-8&iwloc=&output=embed" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+               <div class="col-lg-5 px-lg-4" data-aos="fade-left">
+    <div class="feature-tag mb-2" style="background: rgba(212,175,55,0.1); border-left: 4px solid var(--secondary); color: var(--secondary-dark); font-size: 0.8rem;">
+        <i class="fa-solid fa-headset"></i> VIP Concierge Desk
+    </div>
+    <h4 class="font-luxury mb-3 fw-bold display-6 text-dark" style="letter-spacing: 1px;">Instant Customer Channels</h4>
+    <p class="text-muted mb-4 small" style="line-height: 1.6;">
+        Choose your preferred gateway below. Our elite customer support desk and master stylists are available to instantly structure your reservation or answer styling queries.
+    </p>
+    
+    <div class="d-flex flex-column gap-3">
+        
+        <a href="tel:09004380090" class="text-decoration-none text-dark d-flex align-items-center justify-content-between p-3" 
+           style="background: #fff; border: 1px solid rgba(15,23,42,0.08); border-left: 4px solid #0F172A; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.02);"
+           onmouseover="this.style.transform='translateX(8px)'; this.style.borderColor='var(--secondary)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.05)';"
+           onmouseout="this.style.transform='translateX(0)'; this.style.borderColor='rgba(15,23,42,0.08)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.02)';">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: #0F172A; color: #fff;">
+                    <i class="fa-solid fa-phone-flip fs-5"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0 fw-bold font-luxury" style="letter-spacing: 0.5px;">Click to Call Desk</h6>
+                    <small class="text-muted d-block" style="font-size: 0.75rem;">Direct Line: 09:00 AM - 08:30 PM</small>
+                </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-muted small pe-2"></i>
+        </a>
+
+        <a href="https://wa.me/919004380090" target="_blank" class="text-decoration-none text-dark d-flex align-items-center justify-content-between p-3" 
+           style="background: #fff; border: 1px solid rgba(15,23,42,0.08); border-left: 4px solid #25D366; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.02);"
+           onmouseover="this.style.transform='translateX(8px)'; this.style.borderColor='#25D366'; this.style.boxShadow='0 6px 20px rgba(37,211,102,0.15)';"
+           onmouseout="this.style.transform='translateX(0)'; this.style.borderColor='rgba(15,23,42,0.08)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.02)';">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: #25D366; color: #fff;">
+                    <i class="fa-brands fa-whatsapp fs-4"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0 fw-bold font-luxury" style="letter-spacing: 0.5px;">WhatsApp Live Assistant</h6>
+                    <small class="text-success d-flex align-items-center gap-1 fw-medium" style="font-size: 0.75rem;">
+                        <span style="width: 6px; height: 6px; background: #25D366; border-radius: 50%; display: inline-block; animation: pulse 1.5s infinite;"></span> Instant Response Active
+                    </small>
+                </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-muted small pe-2"></i>
+        </a>
+
+        <a href="https://instagram.com" target="_blank" class="text-decoration-none text-dark d-flex align-items-center justify-content-between p-3" 
+           style="background: #fff; border: 1px solid rgba(15,23,42,0.08); border-left: 4px solid #dc2743; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.02);"
+           onmouseover="this.style.transform='translateX(8px)'; this.style.borderColor='#dc2743'; this.style.boxShadow='0 6px 20px rgba(220,39,67,0.15)';"
+           onmouseout="this.style.transform='translateX(0)'; this.style.borderColor='rgba(15,23,42,0.08)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.02)';">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #fff;">
+                    <i class="fa-brands fa-instagram fs-5"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0 fw-bold font-luxury" style="letter-spacing: 0.5px;">Instagram Lookbook</h6>
+                    <small class="text-muted d-block" style="font-size: 0.75rem;">Explore Seasonal Aesthetics & Offers</small>
+                </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-muted small pe-2"></i>
+        </a>
+
+    </div>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="galleryLightbox" class="lightbox-modal">
+        <span class="lightbox-close">×</span>
+        <img class="lightbox-content" id="lightboxImg" alt="Enlarged Luxury Style">
+        <div id="lightboxCaption"></div>
+    </div>
+
+    <div class="glide-container">
+        <div class="glide-track">
+            <div class="glide-slide"><img src="https://media.istockphoto.com/id/943710444/photo/bald-man-in-isolated-white-background-worried-and-both-hands-on-his-scalp-view-from-behind.jpg?s=612x612&w=0&k=20&c=xU0lvXP7m8Fu4xSmQ_upqOH23s6NVTJ84kiQMyHrfmY=" alt="Hair Wig Solutions"></div>
+            <div class="glide-slide"><img src="https://media.istockphoto.com/id/640274128/photo/barber-using-scissors-and-comb.jpg?s=612x612&w=0&k=20&c=mjdP6NhDA40WBorr8kyyI69waMs1EyzLkSmT6lQRvGU=" alt="Boy Hair Cuts"></div>
+            <div class="glide-slide"><img src="https://media.istockphoto.com/id/491992363/photo/colorful-hair-pieces-and-wings.jpg?s=612x612&w=0&k=20&c=lEwtWP9LGVK8QNefHMgL4iNtGh0WjlLWNOpNCkLbTM0=" alt="Girl Wig"></div>
+            <div class="glide-slide"><img src="https://media.istockphoto.com/id/92364374/photo/hairdresser-at-work.jpg?s=612x612&w=0&k=20&c=JaJcG4lQG0j9pzprLH84bQPRXjFzeDt2oem_426D1j8=" alt="Girl Hair Cut"></div>
+            <div class="glide-slide"><img src="https://media.istockphoto.com/id/1347013301/photo/the-procedure-of-aesthetic-medicine.jpg?s=612x612&w=0&k=20&c=SG2tcDI45GQdimpBJS92pbKONoTRfv3Ujhhk4mu8OCc=" alt="Facial Treatment"></div>
+            <div class="glide-slide"><img src="https://media.istockphoto.com/id/603912306/photo/master-in-the-cabin-removes-facial-hair-strand.jpg?s=612x612&w=0&k=20&c=FdMxBRQyZNn98Cvc7Okg_dmujvsrmBHbBzr3XluzT_8=" alt="Eyebrow Threading"></div>
+            <div class="glide-slide"><img src="https://media.istockphoto.com/id/1502995054/photo/spa-treatment.jpg?s=612x612&w=0&k=20&c=b57oO8ZJL2EQXON-EyL8qv6fkPVk8G_d0XopSwl-JqY=" alt="Face Massage"></div>
+            <div class="glide-slide"><img src="https://media.istockphoto.com/id/943710444/photo/bald-man-in-isolated-white-background-worried-and-both-hands-on-his-scalp-view-from-behind.jpg?s=612x612&w=0&k=20&c=xU0lvXP7m8Fu4xSmQ_upqOH23s6NVTJ84kiQMyHrfmY=" alt="Hair Wig Solutions"></div>
+            <div class="glide-slide"><img src="https://media.istockphoto.com/id/640274128/photo/barber-using-scissors-and-comb.jpg?s=612x612&w=0&k=20&c=mjdP6NhDA40WBorr8kyyI69waMs1EyzLkSmT6lQRvGU=" alt="Boy Hair Cuts"></div>
+            <div class="glide-slide"><img src="https://media.istockphoto.com/id/491992363/photo/colorful-hair-pieces-and-wings.jpg?s=612x612&w=0&k=20&c=lEwtWP9LGVK8QNefHMgL4iNtGh0WjlLWNOpNCkLbTM0=" alt="Girl Wig"></div>
+            <div class="glide-slide"><img src="https://media.istockphoto.com/id/92364374/photo/hairdresser-at-work.jpg?s=612x612&w=0&k=20&c=JaJcG4lQG0j9pzprLH84bQPRXjFzeDt2oem_426D1j8=" alt="Girl Hair Cut"></div>
+            <div class="glide-slide"><img src="https://images.unsplash.com/photo-1585595152304-87d40b0e28e1?w=600&auto=format&fit=crop&q=60" alt="Girl Hair Cut"></div>
+            <div class="glide-slide"><img src="https://images.unsplash.com/photo-1617893713451-b50abebde48f?w=600&auto=format&fit=crop&q=60" alt="Girl Hair Cut"></div>
+            <div class="glide-slide"><img src="https://images.unsplash.com/photo-1617893713451-b50abebde48f?w=600&auto=format&fit=crop&q=60" alt="Girl Hair Cut"></div>
+        </div>
+    </div>
+   
+
+    <footer class="pt-5 pb-3 mt-5" style="background-color: #0F172A; border-top: 3px solid #D4AF37;">
+        <div class="container">
+            <div class="row g-4 mb-5 text-start">
+                
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="font-luxury text-gold mb-3 tracking-wider fw-bold">HAIR MASTER</h4>
+                    <p class="text-white-50 small pe-lg-4 mb-3" style="line-height: 1.8;">
+                        Your premium layout lounge focused on high-end grooming designs. Step inside and let our master specialists craft your standout aesthetic definition with certified international standards.
+                    </p>
+                    <div class="mb-4 small text-white-50">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <i class="fa-solid fa-phone text-gold" style="width: 15px;"></i>
+                            <a href="tel:09004380090" class="text-white-50 text-decoration-none hover-gold">+91 90043 80090</a>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-clock text-gold" style="width: 15px;"></i>
+                            <span>Everyday: 09:00 AM - 08:30 PM</span>
+                        </div>
+                    </div>
+                    <div class="footer-social-box d-flex align-items-center gap-2">
+                        <a href="tel:09004380090" class="btn-phn" title="Call Now"><i class="fa-solid fa-phone"></i></a>
+                        <a href="https://wa.me/919004380090" target="_blank" class="btn-wapp" title="WhatsApp Us"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://facebook.com" target="_blank" class="btn-fbook" title="Follow on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="btn-fbook" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);" title="Follow on Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-3 col-6">
+                    <h6 class="text-white text-uppercase tracking-wider fw-bold mb-3 small" style="letter-spacing: 1.5px;">Explore Map</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="#home" class="text-white-50 text-decoration-none transition-link">Home Portal</a></li>
+                        <li><a href="#about" class="text-white-50 text-decoration-none transition-link">Our Heritage</a></li>
+                        <li><a href="#services" class="text-white-50 text-decoration-none transition-link">Premium Services</a></li>
+                        <li><a href="#pricing" class="text-white-50 text-decoration-none transition-link">Pricing Matrix</a></li>
+                        <li><a href="#appointment" class="text-white-50 text-decoration-none transition-link">Book Appointment</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-3 col-6">
+                    <h6 class="text-white text-uppercase tracking-wider fw-bold mb-3 small" style="letter-spacing: 1.5px;">Core Services</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2 small">
+                        <li><a href="#services" class="text-white-50 text-decoration-none transition-link">Precision Hair Cutting</a></li>
+                        <li><a href="#services" class="text-white-50 text-decoration-none transition-link">Avant-Garde Styling</a></li>
+                        <li><a href="#services" class="text-white-50 text-decoration-none transition-link">Ammonia-Free Coloring</a></li>
+                        <li><a href="#services" class="text-white-50 text-decoration-none transition-link">Deep Root Nourishing Spa</a></li>
+                        <li><a href="#services" class="text-white-50 text-decoration-none transition-link">Luxury Hydra-Facial</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white text-uppercase tracking-wider fw-bold mb-3 small" style="letter-spacing: 1.5px;">VIP Concierge Updates</h6>
+                    <p class="text-white-50 small mb-3">Subscribe to receive premier style lookbooks and seasonal reservation alerts.</p>
+                    <form class="input-group mb-3" onsubmit="event.preventDefault(); alert('Subscribed to VIP Concierge Updates!'); this.reset();">
+                        <input type="email" class="form-control form-control-sm bg-transparent border-secondary text-white rounded-0 shadow-none small" placeholder="Your Email Address" required style="font-size:0.8rem; border-color: rgba(212,175,55,0.4) !important;">
+                        <button class="btn btn-gold btn-sm px-3 rounded-0 m-0" type="submit" style="font-size:0.75rem;"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                    
+                    <div class="mt-3 p-1" style="border: 1px solid rgba(212,175,55,0.2); background: rgba(255,255,255,0.02);">
+                        <div class="d-flex align-items-start gap-2 text-white-50 small p-2">
+                            <i class="fa-solid fa-location-dot text-gold mt-1"></i>
+                            <span style="font-size: 0.8rem; line-height: 1.4;">Main Market Road, Center Hub,<br>Narkatiaganj, Bihar, India</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="width: 100%; height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 20px;"></div>
+
+            <div class="footer-bottom text-white-50 small">
+                <div class="row align-items-center g-3 text-center text-md-start">
+                    <div class="col-md-6 text-center text-md-start">
+                        Hair Master Luxury Salon. All Rights Reserved 24 Hours.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end" style="font-size: 0.8rem;">
+                        <span class="me-3 d-none d-sm-inline">Crafted for Premium Sophistication</span>
+                        <a href="#about" class="text-white-50 text-decoration-none hover-gold me-2">Privacy Policy</a> · 
+                        <a href="#contact" class="text-white-50 text-decoration-none hover-gold ms-2">Terms Matrix</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        AOS.init({ once: true, offset: 100 });
+
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                    startCounters();
+                    checkSalonStatus();
+                    initGalleryLightbox();
+                }, 500);
+            }, 600);
+        });
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+
+            const backToTop = document.getElementById('back-to-top');
+            if (window.scrollY > 400) backToTop.classList.add('show');
+            else backToTop.classList.remove('show');
+        });
+
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function startCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                counter.innerText = '0';
+                const updateCounter = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const c = +counter.innerText;
+                    const increment = target / 60;
+                    if(c < target) {
+                        counter.innerText = `${Math.ceil(c + increment)}`;
+                        setTimeout(updateCounter, 25);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const nameInput = document.getElementById('clientName').value;
+            const phoneInput = document.getElementById('clientPhone').value;
+            const serviceInput = document.getElementById('clientService').value;
+            const dateInput = document.getElementById('clientDate').value;
+            
+            const whatsappNumber = "919004380090"; 
+            const message = `✨ *New Appointment Request* ✨\n\n` +
+                            `👤 *Name:* ${nameInput}\n` +
+                            `📞 *Phone:* ${phoneInput}\n` +
+                            `💇‍♂️ *Service Required:* ${serviceInput}\n` +
+                            `📅 *Preferred Date:* ${dateInput}\n\n` +
+                            `Please confirm my luxury slot layout. Thank you!`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            document.getElementById('appointmentForm').reset();
+            
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+            }, 400);
+        }
+
+        const checkboxes = document.querySelectorAll('.service-check');
+        checkboxes.forEach(box => {
+            box.addEventListener('change', () => {
+                let currentTotal = 0;
+                checkboxes.forEach(item => {
+                    if(item.checked) {
+                        currentTotal += parseInt(item.value);
+                    }
+                });
+                document.getElementById('calcTotalDisplay').innerText = '₹' + currentTotal;
+            });
+        });
+
+        function checkSalonStatus() {
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            const timeFloat = currentHour + (currentMinute / 60);
+            
+            const badge = document.getElementById('liveStatusBadge');
+            if(timeFloat >= 9.0 && timeFloat <= 20.5) {
+                badge.innerText = "Open Now";
+                badge.className = "status-badge status-open";
+            } else {
+                badge.innerText = "Closed Right Now";
+                badge.className = "status-badge status-closed";
+            }
+        }
+
+        function submitLiveReview(event) {
+            event.preventDefault();
+            const name = document.getElementById('revName').value;
+            const starsValue = document.getElementById('revStars').value;
+            const text = document.getElementById('revText').value;
+            
+            let starsHtml = '';
+            for(let i=0; i<starsValue; i++) {
+                starsHtml += '<i class="fa-solid fa-star"></i>';
+            }
+            
+            const newReviewItem = document.createElement('div');
+            newReviewItem.className = 'carousel-item review-item';
+            newReviewItem.innerHTML = `
+                <div class="review-stars">${starsHtml}</div>
+                <p class="review-text">"${text}"</p>
+                <div class="reviewer-name">- ${name} (Verified Owner)</div>
+            `;
+            
+            document.getElementById('carouselReviewsContainer').appendChild(newReviewItem);
+            alert('Thank you! Your luxury review has been posted live onto the carousel sequence.');
+            document.getElementById('liveReviewForm').reset();
+            
+            const bsCollapse = new bootstrap.Collapse(document.getElementById('reviewFormCollapse'), { toggle: false });
+            bsCollapse.hide();
+        }
+
+        // --- FULL-SCREEN GALLERY LIGHTBOX ENGINE (Optimized to load the right image) ---
+        function initGalleryLightbox() {
+            const lightbox = document.getElementById("galleryLightbox");
+            const lightboxImg = document.getElementById("lightboxImg");
+            const captionText = document.getElementById("lightboxCaption");
+            const closeBtn = document.querySelector(".lightbox-close");
+            const galleryItems = document.querySelectorAll(".gallery-item");
+
+            galleryItems.forEach(item => {
+                item.addEventListener("click", function() {
+                    const title = this.querySelector("h5").innerText;
+                    const subtitle = this.querySelector("p").innerText;
+                    const imgSrc = this.getAttribute("data-img-src");
+                    
+                    lightbox.style.display = "block";
+                    lightboxImg.src = imgSrc;
+                    lightboxImg.style.width = "auto";
+                    lightboxImg.style.height = "auto";
+                    
+                    captionText.innerHTML = `<strong>${title}</strong> - <span style="color: #D4AF37;">${subtitle}</span>`;
+                    document.body.style.overflow = "hidden";
+                });
+            });
+
+            function closeLightbox() {
+                lightbox.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+
+            closeBtn.addEventListener("click", closeLightbox);
+
+            lightbox.addEventListener("click", function(e) {
+                if (e.target === lightbox || e.target === closeBtn) {
+                    closeLightbox();
+                }
+            });
+
+            document.addEventListener("keydown", function(e) {
+                if (e.key === "Escape" && lightbox.style.display === "block") {
+                    closeLightbox();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
